@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
 
-## 0.1.1-dev.6
+## 0.1.1
 
 - 分离暗色前景朱砂强调色（`--xu-brand`）与实心品牌填充 Token（`--xu-brand-solid` / `--xu-brand-solid-hover` / `--xu-brand-solid-pressed` / `--xu-on-brand-solid`），主按钮、选中开关、复选框与计数徽标在暗色下回归正统朱砂红底配纯白字（对比度 ≥ 4.70:1），并同步更新 `xu/xuui_tokens/mod.xu`（已验证至 XU `0.20.6`）。
 - 新增零依赖单遍代码语法高亮器 `src/syntax.js`，遵循 VI v2.6.0 §5.1–5.2（`#ui/*` 模块导入渲染为朱砂红 `#` 与冰蓝模块路径，无损保留原始复制文本）。

@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
 
-## 0.1.1-dev.6
+## 0.1.1
 
 - Separate foreground cinnabar accents (`--xu-brand`) from solid brand fills (`--xu-brand-solid`, `--xu-brand-solid-hover`, `--xu-brand-solid-pressed`, `--xu-on-brand-solid`), giving dark-theme primary buttons, checked switches, checkboxes and count badges deep cinnabar fills with white text (≥ 4.70:1 contrast) and syncing `xu/xuui_tokens/mod.xu` (verified on XU `0.20.6`).
 - Add zero-dependency single-pass syntax highlighter `src/syntax.js` following VI v2.6.0 §5.1–5.2 (`#ui/*` imports highlight `#` in cinnabar and module paths in sky blue without altering copied source text).

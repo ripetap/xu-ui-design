@@ -2,7 +2,7 @@
 
 [English](MIGRATIONS.md) · [简体中文](MIGRATIONS.zh-CN.md)
 
-## 0.1.1-dev.5 → 0.1.1-dev.6
+## 0.1.1-dev.5 → 0.1.1
 
 Update `tokens.css`, `components.css`, `syntax.js` and `xu/xuui_tokens/mod.xu` together. New solid brand tokens are `brand-solid`, `brand-solid-hover`, `brand-solid-pressed` and `on-brand-solid` (`#ffffff`); existing `brand` and `on-brand` tokens stay intact for backward compatibility. Focus rings on solid primary buttons, checked switches, checkboxes and count badges now use `var(--xu-on-brand-solid)`. Builds now emit the zero-dependency syntax highlighter at `assets/syntax.js` and `assets/en/syntax.js`. `xu/xuui_tokens/mod.xu` exports `brand_solid`, `brand_solid_hover`, `brand_solid_pressed` and `on_brand_solid`, mapping default `accent` and `selection` to solid cinnabar (verified on XU `0.20.6`).
 

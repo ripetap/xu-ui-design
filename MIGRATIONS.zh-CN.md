@@ -2,7 +2,7 @@
 
 [English](MIGRATIONS.md) · [简体中文](MIGRATIONS.zh-CN.md)
 
-## 0.1.1-dev.5 → 0.1.1-dev.6
+## 0.1.1-dev.5 → 0.1.1
 
 请同步更新 `tokens.css`、`components.css`、`syntax.js` 与 `xu/xuui_tokens/mod.xu`。新增实心品牌填充语义 Token：`brand-solid`、`brand-solid-hover`、`brand-solid-pressed` 与 `on-brand-solid`（恒为 `#ffffff`）；原有 `brand`、`on-brand` 等键名保持向后兼容。实心主按钮、选中开关、复选框与计数徽标的焦点环改用 `var(--xu-on-brand-solid)`。新增 `src/syntax.js` 零依赖代码语法高亮器，构建产物与多语言资源同步包含 `assets/syntax.js` 及 `assets/en/syntax.js`。`xu/xuui_tokens/mod.xu` 导出 `brand_solid`、`brand_solid_hover`、`brand_solid_pressed` 与 `on_brand_solid`，并将默认 `accent` / `selection` 映射至实心朱砂填充（已验证至 XU `0.20.6`）。
 
