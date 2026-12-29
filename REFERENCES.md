@@ -2,7 +2,7 @@
 
 > **Maintenance Rule**: This file is audited and updated before every release (and whenever new algorithms, papers, protocols, or technical standards are introduced).
 
-The **XUUI Design System** (`github.com/xulang-org/xu-ui-design`) aligns its tokens, accessibility rules, color contrast checks, and component contracts with the following open standards and color-science references.
+The **XUUI Design System** (`github.com/xu-language/xu-ui-design`) aligns its tokens, accessibility rules, color contrast checks, and component contracts with the following open standards and color-science references.
 
 ## Accessibility & Component Standards
 
