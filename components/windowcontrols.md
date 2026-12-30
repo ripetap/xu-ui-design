@@ -1,13 +1,13 @@
 # Window controls
 
-Unified top-left window chrome shared across XUOS and all XU desktop applications, modals, dialogs, and overlays. Main windows show a `32 x 32 px` app LOGO vertically centered in the top bar with equal top, bottom, and left margin (`m = (bar_h - 32) / 2`, e.g. `6 px` in a `44 px` bar, `3 px` in a `38 px` bar, `12 px` in a `56 px` bar) and `8 px` radius on all four corners, revealing `1..4` seamlessly joined buttons forming one unified `32 x 32 px` neutral-gray rounded square (fixed equal `16 x 16 px` quadrants, `0 px` gap, no cross split, no outer tray box). Hovering or focusing a button turns only that button to its semantic color while all buttons stay fixed equal size. Modal and dialog windows always show a single symmetric top-left `32 x 32 px` rounded-square Close button (`m = (hdr_h - 32) / 2`, `r = 8 px` on all four corners) — neutral gray at rest, turning red on hover/focus. Never place window Close on the top-right.
+Unified top-left window chrome shared across XUOS and all XU desktop applications, modals, dialogs, and overlays. Main windows show a `32 x 32 px` app LOGO vertically centered in the top bar with equal top, bottom, and left margin (`m = (bar_h - 32) / 2`, e.g. `6 px` in a `44 px` bar, `3 px` in a `38 px` bar, `12 px` in a `56 px` bar) and `8 px` radius on all four corners, revealing all `4` fixed buttons forming one `32 x 32 px` rounded square (`15 x 15 px` quadrants with a `2 px` center gap and a truly transparent `6 x 6 px` circular center cutout that none of the 4 buttons can cover; hovering/focusing an enabled button expands it `+1 px` inward toward the center to `16 x 16 px` while keeping the outer boundary and center cutout fixed). Close is mandatory and always enabled; disabled optional buttons remain rendered in muted gray (`--xu-win-idle`) without hover expansion, color shift, or glyph. Enabled buttons shift color and reveal their glyph ONLY while hovered or focused (subtle vertical tonal sheen, macOS-like hover symbol reveal). Modal and dialog windows always show a compact symmetric top-left `22 x 22 px` rounded-square Close button (`m = (hdr_h - 22) / 2`, `r = 5 px` on all four corners) — shaded red with no symbol at rest, shifting red and revealing `x` on hover/focus. Never place window Close on the top-right.
 
 ## Structure
 
 - Top-left corner trigger zone (`32 x 32 px`, vertically centered with equal left margin `m = (bar_h - 32) / 2`, e.g. `x = 6..37`, `y = 6..37` in a `44 px` bar)
 - Resting `32 x 32 px` application LOGO (`r = 8 px` on all four corners) rendered from each program's real official logo resource (`assets/logo.png` rasterized from `site/assets/*_mark.svg` in Forge/Prompt/Horizon, `dock_sprites` in XUOS Desktop, `./assets/brand/xu-classic.svg` in Web) — never a placeholder monogram or generic icon — with optional bottom-right `7 x 7 px` `#2563eb` pin dot badge
-- Unified `32 x 32 px` seamlessly joined rounded-square button group (fixed equal `16 x 16 px` quadrants, `0 px` gap, `r = 8 px` on all four outer corners; zero layout shift, no cross split, no circular dots, no outer box)
-- Modal / dialog sub-window variant: single symmetric top-left `32 x 32 px` rounded-square Close button (`m = (hdr_h - 32) / 2`, `r = 8 px` on all four corners), neutral gray at rest and red on hover/focus
+- Unified `32 x 32 px` 4-color shaded rounded-square button group (`15 x 15 px` quadrants with a `2 px` center gap, expanding to `16 x 16 px` inward on hover/focus around a permanent truly transparent `6 x 6 px` circular center cutout, `r = 8 px` on all four outer corners; subtle vertical tonal sheen, zero layout shift, no outer tray box)
+- Modal / dialog sub-window variant: single symmetric top-left `22 x 22 px` rounded-square Close button (`m = (hdr_h - 22) / 2`, `r = 5 px` on all four corners), shaded red with no glyph at rest, shifting color and revealing `x` on hover/focus
 - Fixed slot corners: Top-Left Close (mandatory), Top-Right Maximize/Restore (optional), Bottom-Left Minimize (optional), Bottom-Right Pin/Unpin Always-on-Top (optional)
 - Constant titlebar left inset (`left_inset = 44 + m`, i.e. `50 px` in a `44 px` bar) reserving clean space beside the `32 x 32 px` rounded-square control block
 
@@ -17,11 +17,11 @@ Unified top-left window chrome shared across XUOS and all XU desktop application
 | --- | --- |
 | Resting (unpinned) | Displays only the vertically centered `32 x 32 px` app LOGO at `(m, m)`; no duplicate brand icon beside it |
 | Resting (pinned) | Displays the app LOGO with a crisp `#2563eb` dot badge at the bottom-right corner |
-| Revealed / resting group | Swaps the LOGO in place with one seamlessly joined neutral-gray `32 x 32 px` corner block (`--xu-win-idle`, `0 px` gap, equal `16 x 16 px` quadrants or `32 x 32 px` 2x loupe cells) |
-| Single button hover / focus | ONLY the hovered/focused button turns into its semantic color while all buttons stay fixed equal size (`16 x 16 px` native / `32 x 32 px` loupe for `n = 3, 4`; `16 x 32 px` / `32 x 64 px` for `n = 2`; `32 x 32 px` / `64 x 64 px` for `n = 1`) |
+| Revealed / resting group | Swaps the LOGO in place with a `32 x 32 px` 4-color shaded rounded-square group (`15 x 15 px` quadrants with `2 px` center gap, or `30 x 30 px` cells with `4 px` gap in the 2x loupe), subtle vertical tonal sheen, and NO symbols on unhovered buttons |
+| Single button hover / focus | ONLY the hovered/focused button expands `+1 px` inward toward the center (`15 x 15` -> `16 x 16 px` native / `30 x 30` -> `32 x 32 px` loupe for `n = 3, 4`; `15 x 32` -> `16 x 32 px` / `30 x 64` -> `32 x 64 px` for `n = 2`), shifts to `--xu-win-*-hover`, and reveals its glyph |
 | Maximized / restore toggle | Clicking Maximize toggles between full workspace/visibleFrame and the exact saved pre-maximize frame; the Top-Right glyph switches to overlapping squares (`Restore`) |
-| Pin active (revealed) | Bottom-right pushpin region keeps `#2563eb` / `#1d4ed8` fill with a white pushpin glyph |
-| Optional omitted (`n = 1..3`) | Disabled buttons are not constructed (no draw, no hitbox, no pointer cursor); `n = 1` fills the full `32 x 32 px` corner block, `n = 2` joins two equal `16 x 32 px` vertical halves, `n = 3` joins TL/TR/BL `16 x 16 px` quadrants leaving BR empty |
+| Pin active (revealed) | Bottom-right pushpin region keeps royal blue (`--xu-win-pin-active`) fill, shifting to `--xu-win-pin-active-hover` and revealing the white pushpin glyph on hover/focus |
+| Disabled optional button | All `4` corners ALWAYS render in main windows; disabled Max/Min/Pin slots stay muted gray (`--xu-win-idle`) at `15 x 15 px` with no hover expansion, no color shift, no glyph, arrow cursor, and no click action |
 
 ## Keyboard behavior
 
@@ -34,7 +34,7 @@ Unified top-left window chrome shared across XUOS and all XU desktop application
 
 ## Tokens and sizing
 
-Use `--xu-win-margin` (`6px` in a `44px` bar), `--xu-win-logo-size` (`32px`), `--xu-win-zone-size` (`32px`), `--xu-win-modal-size` (`32px`), `--xu-win-shell-radius` (`8px`), `--xu-win-btn-size` (`16px`), `--xu-win-btn-radius` (`8px`), `--xu-win-btn-gap` (`0px`), `--xu-win-btn-step` (`16px`), and `--xu-win-left-inset` (`50px`). Resting gray tokens are `--xu-win-idle` (`#71717a` dark / `#a1a1aa` light) and `--xu-win-idle-glyph`. Hover/active semantic roles are `--xu-win-close` (`#ff5f57` / `#e0443e`, glyph `#4d0000`), `--xu-win-max` (`#28c840` / `#1aab29`, glyph `#064e18`), `--xu-win-min` (`#febc2e` / `#d89e24`, glyph `#6b4400`), `--xu-win-pin` (`#38bdf8` / `#0284c7`, glyph `#082f49`), and `--xu-win-pin-active` (`#2563eb` / `#1d4ed8`, glyph `#ffffff`).
+Use `--xu-win-margin` (`6px` in a `44px` bar), `--xu-win-logo-size` (`32px`), `--xu-win-zone-size` (`32px`), `--xu-win-modal-size` (`22px`), `--xu-win-modal-radius` (`5px`), `--xu-win-shell-radius` (`8px`), `--xu-win-btn-size` (`15px`), `--xu-win-btn-radius` (`8px`), `--xu-win-btn-gap` (`2px`), `--xu-win-btn-step` (`17px`), `--xu-win-center-dot` (`6px`), and `--xu-win-left-inset` (`50px`). Disabled slot gray is `--xu-win-idle` (`#52525b` dark / `#c4c4cc` light). Semantic rest -> hover roles are `--xu-win-close` (`#c94a44` -> `#ff5f57` dark / `#ed6a63` -> `#e5433b` light, glyph `#4d0000`), `--xu-win-max` (`#1f9e34` -> `#28c840` dark / `#3cc452` -> `#1dab32` light, glyph `#064e18`), `--xu-win-min` (`#cc9320` -> `#febc2e` dark / `#f4be46` -> `#e09b14` light, glyph `#6b4400`), `--xu-win-pin` (`#258fc2` -> `#38bdf8` dark / `#52bff2` -> `#0d92d4` light, glyph `#082f49`), and `--xu-win-pin-active` (`#2563eb` -> `#3b82f6` dark / `#3b82f6` -> `#1d4ed8` light, glyph `#ffffff`).
 
 ## Native mapping
 
@@ -43,8 +43,9 @@ Use `--xu-win-margin` (`6px` in a `44px` bar), `--xu-win-logo-size` (`32px`), `-
 ## Acceptance
 
 - Idle state shows the application LOGO with zero duplicate logo next to it and displays the `#2563eb` dot badge only when pinned.
-- Revealed button group defaults to one seamless neutral-gray rounded square (`0 px` gap, no cross split); hovering or focusing a button colors only that button while all buttons remain fixed equal size.
-- Disabling Maximize, Minimize, or Pin removes those controls completely (no render, no hit target, no cursor change) and preserves the `left_inset` (`50 px` in a `44 px` bar).
-- Geometry covers `n = 1` (single `32 x 32` rounded square), `n = 2` (two joined `16 x 32` vertical halves), `n = 3` (TL/TR/BL `16 x 16` joined quadrants with BR empty), and `n = 4` (full seamless `32 x 32` rounded square).
+- Revealed button group always renders all `4` fixed buttons in a `32 x 32 px` rounded square (`15 x 15 px` quadrants with a `2 px` center gap) without symbols on unhovered buttons; hovering or focusing an enabled button expands it `+1 px` inward to `16 x 16 px` (`1 px` gap to neighbors), shifts its color, and reveals only that button's glyph.
+- Disabling Maximize, Minimize, or Pin keeps those slots rendered in muted gray (`--xu-win-idle`) at `15 x 15 px` with no hover expansion, no color shift, no glyph, arrow cursor, and no click action, while preserving `left_inset` (`50 px` in a `44 px` bar). Close is mandatory and always enabled.
+- All four fixed corners always stay anchored at TL Close, TR Maximize/Restore, BL Minimize, and BR Pin/Unpin.
+- Modals and dialogs use a compact `22 x 22 px` (`r = 5 px`) top-left Close button that rests shaded red without a glyph and shifts color while revealing `x` on hover/focus.
 - Maximize toggles deterministically back to the exact pre-maximize size and switches the Top-Right glyph to overlapping-squares Restore.
 - Works identically across dark and light themes and respects reduced motion preferences.

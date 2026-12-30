@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
 
+## 0.2.1
+
+- Upgrade the unified `32×32 px` main window controls (`components/windowcontrols.md` / `.zh-CN.md`) to 4-color shaded fills with subtle vertical sheen, `15×15 px` rest tiles separated by a `2 px` center cross gap, inward `+1 px` expansion to `16×16 px` on hover/focus with hover-only glyph reveal, a true transparent `6×6 px` center circular cutout (`mask-image` / native background restore) never occluded by any tile, and fixed muted-gray rendering for disabled optional actions (Close remains mandatory).
+- Resize the top-left modal/dialog close button (`components/dialog.md` / `.zh-CN.md`, `standards/09-feedback.md`, `standards/10-patterns.md`) to a compact `22×22 px` (`r = 5 px`, `--xu-win-modal-size` / `--xu-win-modal-radius`) square with a shaded red rest state (no glyph) shifting to hover red with `×` on hover/focus.
+- Update native token bindings (`xu/xuui_tokens/mod.xu`) for the new window-control geometry and color roles, aligned with Xu SDK `0.21.7`.
+
 ## 0.2.0
 
 - Add the 19th component contract `windowcontrols` (`components/windowcontrols.md` / `.zh-CN.md`): a unified top-left `32×32 px` (`r = 8 px` on all 4 outer corners) window control square vertically centered in the top bar with equal top, bottom, and left margin (`m = (bar_h - 32) / 2`). At rest it displays the application's official logo resource; on hover/focus it reveals a seamless neutral-gray joined button group (`gap = 0`, fixed equal sizes, no hover scaling) coloring only the hovered/focused button, with optional system-level omission of `min`, `max`, and `pin`.

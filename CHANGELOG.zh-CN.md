@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
 
+## 0.2.1
+
+- 升级左上角统一 `32×32 px` 主窗口控制组件（`components/windowcontrols.zh-CN.md` / `.md`）：采用四色微渐变光泽填充、静止 `15×15 px` 瓦片配 `2 px` 十字间距，悬停／聚焦时向中心扩展 `+1 px` 至 `16×16 px` 并仅在该按钮显示符号；中心保留 `6×6 px` 真透明圆孔（Web 使用 `mask-image`、原生恢复背景像素）且四按钮均不可遮挡；禁用的可选按钮固定显示柔和灰色（关闭按钮必选）。
+- 调整左上角模态框／弹窗关闭按钮（`components/dialog.zh-CN.md` / `.md`、`standards/09-feedback.zh-CN.md`、`standards/10-patterns.zh-CN.md`）为紧凑 `22×22 px`（`r = 5 px`，`--xu-win-modal-size` / `--xu-win-modal-radius`），默认渐变红底无图标，悬停／聚焦变色并显示 `×`。
+- 同步更新原生 Token 绑定（`xu/xuui_tokens/mod.xu`）并对齐 Xu SDK `0.21.7`。
+
 ## 0.2.0
 
 - 新增第 19 份组件契约 `windowcontrols`（`components/windowcontrols.zh-CN.md` / `.md`）：左上角统一 `32×32 px`（四角 `r = 8 px`）窗口控制方块，在顶栏内上下居中并与左边距等距（`m = (bar_h - 32) / 2`）。默认展示应用官方 LOGO 资源，悬停／聚焦时切换为无缝拼接的灰色按钮组（`gap = 0`、等大固定尺寸、无放大缩放），仅对当前悬停／聚焦按钮着色，并支持系统层级可选省略 `min`、`max`、`pin`。

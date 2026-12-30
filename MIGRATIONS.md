@@ -2,6 +2,10 @@
 
 [English](MIGRATIONS.md) · [简体中文](MIGRATIONS.zh-CN.md)
 
+## 0.2.0 → 0.2.1
+
+Update `tokens.css`, `components.css`, `interactions.js`, `site.css` and `xu/xuui_tokens/mod.xu` together. Base window-control tokens now specify `win-modal-size: 22px`, `win-modal-radius: 5px`, `win-btn-size: 15px`, `win-btn-gap: 2px`, `win-btn-step: 17px`, and `win-center-dot: 6px`. Dual-theme color tokens provide distinct rest→hover shifts (`win-close`, `win-max`, `win-min`, `win-pin`, `win-pin-active` and their `-hover` / `-glyph` pairs) plus muted disabled gray (`win-idle`). Containers hosting the `32×32 px` window control square must preserve the `6×6 px` transparent center circular cutout (via CSS `mask-image: radial-gradient(...)` on Web or pre-draw background save/restore in native renderers) so no tile—including expanded `16×16 px` hover tiles—covers the center dot.
+
 ## 0.1.1 → 0.2.0
 
 Update `tokens.css`, `components.css`, `interactions.js`, `site.css` and `xu/xuui_tokens/mod.xu` together. All existing token names, CSS classes, icon identifiers and mount functions remain backward compatible. New base tokens define the unified top-left `32×32 px` window control square and modal header clearance: `win-margin`, `win-logo-size`, `win-zone-size`, `win-modal-size`, `win-shell-radius`, `win-btn-size`, `win-btn-radius`, `win-btn-gap`, `win-btn-step` and `win-left-inset`; new dual-theme tokens define `win-close`, `win-max`, `win-min`, `win-pin`, `win-pin-active`, `win-idle` and their hover/glyph states. Modal headers adopting `Dialog` should move their Close button to the top-left `32×32 px` slot and apply `padding-left: var(--xu-win-left-inset)` on header rows so titles never collide with the Close control.

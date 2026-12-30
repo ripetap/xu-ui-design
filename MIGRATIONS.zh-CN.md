@@ -2,6 +2,10 @@
 
 [English](MIGRATIONS.md) · [简体中文](MIGRATIONS.zh-CN.md)
 
+## 0.2.0 → 0.2.1
+
+请同步更新 `tokens.css`、`components.css`、`interactions.js`、`site.css` 与 `xu/xuui_tokens/mod.xu`。基础窗口控制 Token 现更新为 `win-modal-size: 22px`、`win-modal-radius: 5px`、`win-btn-size: 15px`、`win-btn-gap: 2px`、`win-btn-step: 17px` 与 `win-center-dot: 6px`。双主题色值 Token 提供明确的静止→悬停变色（`win-close`、`win-max`、`win-min`、`win-pin`、`win-pin-active` 及其 `-hover` / `-glyph` 成对 Token）以及柔和禁用灰（`win-idle`）。承载 `32×32 px` 主窗口控制方块的容器必须保留中心 `6×6 px` 真透明圆孔（Web 端使用 `mask-image: radial-gradient(...)`，原生端通过预存背景快照并在绘制后恢复圆形区域），确保四颗按钮（含向内扩展至 `16×16 px` 的悬停态）均不遮挡中心圆点。
+
 ## 0.1.1 → 0.2.0
 
 请同步更新 `tokens.css`、`components.css`、`interactions.js`、`site.css` 与 `xu/xuui_tokens/mod.xu`。既有 Token 名称、CSS 类名、图标标识与挂载函数均保持向后兼容。新增基础 Token 定义统一左上角 `32×32 px` 窗口控制方块与弹窗标题栏避让：`win-margin`、`win-logo-size`、`win-zone-size`、`win-modal-size`、`win-shell-radius`、`win-btn-size`、`win-btn-radius`、`win-btn-gap`、`win-btn-step`、`win-left-inset`；新增双主题色值 Token 定义 `win-close`、`win-max`、`win-min`、`win-pin`、`win-pin-active`、`win-idle` 及其悬停／图标前景色。采用 `Dialog` 契约的弹窗需将关闭按钮统一移至左上角 `32×32 px` 位置，并在标题栏设置 `padding-left: var(--xu-win-left-inset)` 避免文字遮挡。

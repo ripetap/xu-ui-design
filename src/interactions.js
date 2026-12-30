@@ -1495,12 +1495,13 @@ export function mountWindowControls(root) {
   };
 
   const slotList = () => {
-    if (winKind === 'modal') return ['close'];
-    const slots = ['close'];
-    if (policy.max) slots.push('max');
-    if (policy.min) slots.push('min');
-    if (policy.pin) slots.push('pin');
-    return slots;
+    if (winKind === 'modal') return [{ kind: 'close', disabled: false }];
+    return [
+      { kind: 'close', disabled: false },
+      { kind: 'max', disabled: !policy.max },
+      { kind: 'min', disabled: !policy.min },
+      { kind: 'pin', disabled: !policy.pin },
+    ];
   };
 
   const trigger = (kind) => {
@@ -1523,6 +1524,7 @@ export function mountWindowControls(root) {
   const render = () => {
     const slots = slotList();
     const count = slots.length;
+    const enabledCount = slots.filter((s) => !s.disabled).length;
     const isModal = winKind === 'modal';
     win.dataset.kind = winKind;
     win.dataset.state = winState;
@@ -1532,28 +1534,30 @@ export function mountWindowControls(root) {
     pinBadge.hidden = isModal || !pinned;
     if (titleEl) titleEl.textContent = isModal ? '确认发布（模态窗口）' : 'Forge';
     stateBadge.textContent = winState === 'maximized' ? '已最大化' : winState === 'minimized' ? '已最小化' : winState === 'closed' ? '已关闭' : '正常';
-    countTag.textContent = `${count} / 4 已构造`;
+    countTag.textContent = isModal ? '1 / 1 关闭' : `${enabledCount} / 4 已启用`;
     kindBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.winctrlKind === winKind)));
     lockBtn.setAttribute('aria-pressed', String(locked));
     togglePinBtn.setAttribute('aria-pressed', String(pinned));
     togglePinBtn.disabled = isModal;
 
     miniGrid.dataset.count = String(count);
-    miniGrid.innerHTML = slots.map((kind) => `<span class="winctrl-mini-btn" data-kind="${kind}" data-active="${String(kind === 'pin' && pinned)}">${glyphSvg(kind)}</span>`).join('');
+    miniGrid.innerHTML = slots.map((s) => `<span class="winctrl-mini-btn" data-kind="${s.kind}" data-disabled="${String(s.disabled)}" data-active="${String(s.kind === 'pin' && pinned && !s.disabled)}">${glyphSvg(s.kind)}</span>`).join('');
 
     grid.dataset.count = String(count);
-    grid.innerHTML = slots.map((kind) => {
-      const pressed = kind === 'pin' ? ` aria-pressed="${String(pinned)}"` : '';
-      return `<button type="button" class="winctrl-btn" data-winctrl-btn="${kind}" data-active="${String(kind === 'pin' && pinned)}" aria-label="${labelOf(kind)}"${pressed}>${glyphSvg(kind)}</button>`;
+    grid.innerHTML = slots.map((s) => {
+      const pressed = s.kind === 'pin' ? ` aria-pressed="${String(pinned && !s.disabled)}"` : '';
+      const disAttr = s.disabled ? ' disabled aria-disabled="true"' : '';
+      return `<button type="button" class="winctrl-btn" data-winctrl-btn="${s.kind}" data-disabled="${String(s.disabled)}" data-active="${String(s.kind === 'pin' && pinned && !s.disabled)}" aria-label="${labelOf(s.kind)}"${pressed}${disAttr}>${glyphSvg(s.kind)}</button>`;
     }).join('');
 
-    const slotNames = count === 1
-      ? ['居中：关闭']
-      : count === 2
-        ? [`左：${shortOf(slots[0])}`, `右：${shortOf(slots[1])}`]
-        : count === 3
-          ? [`左上：${shortOf(slots[0])}`, `右上：${shortOf(slots[1])}`, `左下：${shortOf(slots[2])}`]
-          : [`左上：${shortOf(slots[0])}`, `右上：${shortOf(slots[1])}`, `左下：${shortOf(slots[2])}`, `右下：${shortOf(slots[3])}`];
+    const slotNames = isModal
+      ? ['左上：关闭']
+      : [
+          `左上：${shortOf(slots[0].kind)}`,
+          `右上：${shortOf(slots[1].kind)}${slots[1].disabled ? '（已禁用）' : ''}`,
+          `左下：${shortOf(slots[2].kind)}${slots[2].disabled ? '（已禁用）' : ''}`,
+          `右下：${shortOf(slots[3].kind)}${slots[3].disabled ? '（已禁用）' : ''}`,
+        ];
     mapEl.textContent = slotNames.join(' · ');
     confEl.textContent = `winctrl_min = ${policy.min ? 1 : 0}\nwinctrl_max = ${policy.max ? 1 : 0}\nwinctrl_pin = ${policy.pin ? 1 : 0}`;
     policyInputs.forEach((input) => {
@@ -1569,29 +1573,29 @@ export function mountWindowControls(root) {
       locked = false;
       hovered = false;
       statusEl.textContent = winKind === 'modal'
-        ? '已切换为模态窗口模式：左上角常驻单个圆角正方形关闭按钮，默认灰色、悬停变红，右侧不放关闭按钮。'
-        : '已切换为主窗口模式：静止展示应用 LOGO，悬停切换为无缝拼接的灰色圆角正方形，移到哪个着色哪个。';
+        ? '已切换为模态窗口模式：左上角常驻单个 22×22 圆角正方形关闭按钮，默认红底无符号、悬停变色并显示 ×，右侧不放关闭按钮。'
+        : '已切换为主窗口模式：静止展示应用 LOGO，悬停切换为固定 4 键四色圆角正方形（15×15、2 px 间隔、中央 6×6 透明小圆点），移入启用格内扩至 16×16 并显示符号，禁用置灰。';
       render();
     }, opts);
   });
 
   grid.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-winctrl-btn]');
-    if (btn) trigger(btn.dataset.winctrlBtn);
+    if (btn && !btn.disabled) trigger(btn.dataset.winctrlBtn);
   }, opts);
 
   corner.addEventListener('pointerenter', () => { hovered = true; render(); }, opts);
   corner.addEventListener('pointerleave', () => { hovered = false; render(); }, opts);
   corner.addEventListener('click', (event) => {
     const mini = event.target.closest('.winctrl-mini-btn');
-    if (mini) trigger(mini.dataset.kind);
+    if (mini && mini.dataset.disabled !== 'true') trigger(mini.dataset.kind);
   }, opts);
 
   policyInputs.forEach((input) => {
     input.addEventListener('change', () => {
       policy[input.dataset.winctrlPolicy] = input.checked;
-      const count = slotList().length;
-      statusEl.textContent = `已更新系统构造策略：当前构造 ${count} 个按钮。`;
+      const enabledCount = slotList().filter((s) => !s.disabled).length;
+      statusEl.textContent = `已更新系统策略：全部 4 个按钮保持渲染，当前 ${enabledCount} 个启用（其余置灰禁用）。`;
       render();
     }, opts);
   });

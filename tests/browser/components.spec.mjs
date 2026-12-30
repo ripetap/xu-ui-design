@@ -321,6 +321,8 @@ test('dialog isolates modal interaction, confirms and restores focus on escape',
   await expect(modal).toBeVisible();
   const closeBox=await page.locator('[data-dialog-close]').boundingBox();
   const titleBox=await page.locator('[data-dialog-title]').boundingBox();
+  expect(Math.round(closeBox.width)).toBe(22);
+  expect(Math.round(closeBox.height)).toBe(22);
   expect(closeBox.x+closeBox.width<=titleBox.x+2||closeBox.y+closeBox.height<=titleBox.y+2).toBe(true);
   await expect(page.locator('[data-dialog-cancel]')).toBeFocused();
   await page.locator('[data-dialog-confirm]').click();
@@ -436,7 +438,7 @@ test('markdown renders bold/nested lists cleanly and code blocks copy in place',
   expect(await page.evaluate(()=>window.copiedCode)).toContain('#ui/draw');
 });
 
-test('windowcontrols swaps app logo to 2x2 controls, toggles pin badge and omits disabled buttons',async({page})=>{
+test('windowcontrols swaps app logo to fixed 4-color 2x2 controls, expands hovered slot, grays out disabled buttons and sizes modal close 22x22',async({page})=>{
   await visit(page,'windowcontrols');
   const win=page.locator('[data-winctrl-window]');
   const pinDot=page.locator('[data-winctrl-pin-dot]');
@@ -446,23 +448,39 @@ test('windowcontrols swaps app logo to 2x2 controls, toggles pin badge and omits
   await expect(grid).toHaveAttribute('data-count','4');
   const kinds=await page.locator('[data-winctrl-btn]').evaluateAll(els=>els.map(el=>el.dataset.winctrlBtn));
   expect(kinds).toEqual(['close','max','min','pin']);
+  expect(await grid.evaluate(el=>getComputedStyle(el).maskImage||getComputedStyle(el).webkitMaskImage)).toContain('radial-gradient');
+  expect(await page.locator('[data-winctrl-mini-grid]').evaluate(el=>getComputedStyle(el).maskImage||getComputedStyle(el).webkitMaskImage)).toContain('radial-gradient');
+  const closeBtn=page.locator('[data-winctrl-btn="close"]');
+  const closeSvg=closeBtn.locator('svg');
+  const restBg=await closeBtn.evaluate(el=>getComputedStyle(el).backgroundColor);
+  const restBox=await closeBtn.boundingBox();
+  expect(Math.round(restBox.width)).toBe(30);
+  expect(await closeSvg.evaluate(el=>getComputedStyle(el).opacity)).toBe('0');
+  await closeBtn.hover();
+  await expect.poll(()=>closeSvg.evaluate(el=>getComputedStyle(el).opacity)).toBe('1');
+  await expect.poll(()=>closeBtn.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe(restBg);
+  await expect.poll(()=>closeBtn.boundingBox().then(b=>Math.round(b.width))).toBe(32);
   await page.locator('[data-winctrl-corner]').hover();
   await expect(win).toHaveAttribute('data-reveal','true');
   await page.locator('[data-winctrl-btn="pin"]').click();
   await expect(page.locator('[data-winctrl-btn="pin"]')).toHaveAttribute('aria-pressed','true');
   await expect(pinDot).toBeVisible();
   for(const key of ['min','max','pin']) await page.locator(`[data-winctrl-policy="${key}"]`).uncheck();
-  await expect(grid).toHaveAttribute('data-count','1');
-  await expect(page.locator('[data-winctrl-btn]')).toHaveCount(1);
-  await expect(page.locator('[data-winctrl-btn="close"]')).toBeVisible();
-  for(const key of ['min','max','pin']) await page.locator(`[data-winctrl-policy="${key}"]`).check();
   await expect(grid).toHaveAttribute('data-count','4');
+  await expect(page.locator('[data-winctrl-btn]')).toHaveCount(4);
+  await expect(page.locator('[data-winctrl-btn="close"]')).toBeEnabled();
+  for(const key of ['min','max','pin']) await expect(page.locator(`[data-winctrl-btn="${key}"]`)).toBeDisabled();
+  for(const key of ['min','max','pin']) await page.locator(`[data-winctrl-policy="${key}"]`).check();
+  await expect(page.locator('[data-winctrl-btn="max"]')).toBeEnabled();
   await expect(page.locator('[data-winctrl-btn]')).toHaveCount(4);
   await page.locator('[data-winctrl-kind="modal"]').click();
   await expect(win).toHaveAttribute('data-kind','modal');
   await expect(grid).toHaveAttribute('data-count','1');
   await expect(page.locator('[data-winctrl-btn]')).toHaveCount(1);
   await expect(page.locator('[data-winctrl-btn="close"]')).toBeVisible();
+  const modalBox=await page.locator('[data-winctrl-mini-grid]').boundingBox();
+  expect(Math.round(modalBox.width)).toBe(22);
+  expect(Math.round(modalBox.height)).toBe(22);
   for(const key of ['min','max','pin']) await expect(page.locator(`[data-winctrl-policy="${key}"]`)).toBeDisabled();
   await page.locator('[data-winctrl-kind="app"]').click();
   await expect(win).toHaveAttribute('data-kind','app');

@@ -370,8 +370,8 @@
       "zh-CN": "布局"
     },
     "summary": {
-      "en": "Top-left app LOGO revealing a seamless gray rounded square of 1..4 equal joined buttons that color individually on hover",
-      "zh-CN": "左上角应用 LOGO 悬停切换为无缝拼接的灰色圆角正方形按钮组，悬停哪个着色哪个"
+      "en": "Top-left app LOGO revealing 4 fixed shaded semantic buttons (15x15 with 2px gap, 6x6 transparent center cutout, expanding inward to 16x16 with hover-only glyph; disabled slots grayed out)",
+      "zh-CN": "左上角应用 LOGO 悬停切换为固定 4 键四色质感按钮组（15×15、2 px 间隔、中心镂空 6×6 透明圆点、悬停内扩 16×16 且仅悬停格显符号，禁用置灰）"
     },
     "standard": "10-patterns",
     "native": {

@@ -105,7 +105,11 @@ pub fn win_ctrl_zone_size() f64 {
 }
 
 pub fn win_ctrl_modal_size() f64 {
-    << 32.0
+    << 22.0
+}
+
+pub fn win_ctrl_modal_radius() f64 {
+    << 5.0
 }
 
 pub fn win_ctrl_shell_radius() f64 {
@@ -113,7 +117,7 @@ pub fn win_ctrl_shell_radius() f64 {
 }
 
 pub fn win_ctrl_btn_size() f64 {
-    << 16.0
+    << 15.0
 }
 
 pub fn win_ctrl_btn_radius() f64 {
@@ -121,11 +125,15 @@ pub fn win_ctrl_btn_radius() f64 {
 }
 
 pub fn win_ctrl_btn_gap() f64 {
-    << 0.0
+    << 2.0
 }
 
 pub fn win_ctrl_btn_step() f64 {
-    << 16.0
+    << 17.0
+}
+
+pub fn win_ctrl_center_dot() f64 {
+    << 6.0
 }
 
 pub fn win_ctrl_left_inset() f64 {
