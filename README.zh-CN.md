@@ -11,7 +11,7 @@ XU 生态的 UI 设计标准库：**标准文档、设计 Token、SVG 图标、�
 需要 Node.js 22 或以上，无外部运行依赖，无须安装 XU SDK。浏览器测试通过 `npm ci` 安装开发依赖。
 
 ```sh
-git clone https://github.com/xu-language/xu-ui-design.git
+git clone https://github.com/ripetap/xu-ui-design.git
 cd xu-ui-design
 npm run check
 npm run dev
@@ -66,7 +66,7 @@ npm run build
 
 接入与回退见 [MIGRATIONS.md](MIGRATIONS.zh-CN.md)，版本变更见 [CHANGELOG.md](CHANGELOG.zh-CN.md)。
 
-实际消费者见 [原生 Writing Desk 接入 PR](https://github.com/xu-language/examples/pull/21)：SDK 0.10.11 下使用同一份生成资源，亮暗切换保留编辑内容。该接入已合入 examples 的 dev；固定版本和来源随适配器记录。
+实际消费者见 [原生 Writing Desk 接入 PR](https://github.com/ripetap/examples/pull/21)：SDK 0.10.11 下使用同一份生成资源，亮暗切换保留编辑内容。该接入已合入 examples 的 dev；固定版本和来源随适配器记录。
 
 ```html
 <link rel="stylesheet" href="./assets/tokens.css">
@@ -83,13 +83,13 @@ npm run build
 
 ## 来源与维护
 
-`tokens/tokens.json`、`icons/catalog.json`、`standards/` 是权威源；不直接编辑生成文件。原始品牌资产来自官网提交 [8d36bb4](https://github.com/xu-language/website/tree/8d36bb410511f12429a12c8596d672e5e0b5a29f/brand)，保持原始几何与 [Xu Commercial License 1.0](LICENSE) 商业授权协议（个人学习、非商业与评估用途免费；任何商业、企业、生产环境使用及 AI/ML 训练与数据挖掘均需获取书面商业授权，详见 [xulang.org](https://xulang.org)）。通用图标由本库创建，沿用仓库许可。代码和资源的许可不授予 XU 品牌背书。
+`tokens/tokens.json`、`icons/catalog.json`、`standards/` 是权威源；不直接编辑生成文件。原始品牌资产来自官网提交 [8d36bb4](https://github.com/ripetap/website/tree/8d36bb410511f12429a12c8596d672e5e0b5a29f/brand)，保持原始几何与 [Xu Commercial License 1.0](LICENSE) 商业授权协议（个人学习、非商业与评估用途免费；任何商业、企业、生产环境使用及 AI/ML 训练与数据挖掘均需获取书面商业授权，详见 [xulang.org](https://xulang.org)）。通用图标由本库创建，沿用仓库许可。代码和资源的许可不授予 XU 品牌背书。
 
 `npm run check` 校验主题结构、已定义配色组合的对比度、SVG 安全白名单、文档链接、脚本语法、Token 引用和构建资源。此检查不等于整站 WCAG 认证；屏幕阅读器与目标平台的人工验收另见可访问性标准。
 
 CI 对 `dev`／`main` 及 PR 执行资源检查、三浏览器行为、双主题 axe 和 Chromium 视觉回归，上传静态展厅与验收证据。测试方法与基线来源见 [浏览器验收](tests/browser/README.zh-CN.md)。
 
-Pages 工作流仅在 `main` 构建和浏览器验收通过后部署。预定地址为 `https://xu-language.github.io/xu-ui-design/`；工作流和仓库 Pages 设置完成、实际部署成功后才可作为在线入口。新变更须先经 PR 合入 `dev` 并验证，再按发布授权进入 `main`。失败可回滚源码后重新部署，不改写长期分支历史。
+Pages 工作流仅在 `main` 构建和浏览器验收通过后部署。预定地址为 `https://ripetap.github.io/xu-ui-design/`；工作流和仓库 Pages 设置完成、实际部署成功后才可作为在线入口。新变更须先经 PR 合入 `dev` 并验证，再按发布授权进入 `main`。失败可回滚源码后重新部署，不改写长期分支历史。
 
 读屏实际播报按用户决定暂缓，保持“未验收”状态。
 

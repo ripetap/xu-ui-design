@@ -11,7 +11,7 @@ Current development version: `0.1.1`. Stable baseline: `0.1.0`. Web components h
 Use Node.js 22 or later. The showcase has no runtime dependencies and does not need the XU SDK. Install development dependencies with `npm ci` for browser tests.
 
 ```sh
-git clone https://github.com/xu-language/xu-ui-design.git
+git clone https://github.com/ripetap/xu-ui-design.git
 cd xu-ui-design
 npm run check
 npm run dev
@@ -66,7 +66,7 @@ The generated `dist/` directory is a standalone static showcase with:
 - `xu/xuui_tokens/mod.xu`: SDK 0.14.3+ (verified through 0.20.6) unified `Styles` (`button`, `checkbox`, `input`, `text_area`, `progress`, `scroll`), `Editor`, `Chart` and `Phone` tokens.
 - `downloads/xu-ui-resources-0.1.1.tar.gz`, `SHA256SUMS` and `manifest.json`: versioned resources and source/checksum metadata.
 
-Read [migration and adoption guidance](MIGRATIONS.md) and the [changelog](CHANGELOG.md). The [Writing Desk adapter](https://github.com/xu-language/examples/pull/21) is integrated into the examples repository's `dev`, with a pinned source revision and SDK version.
+Read [migration and adoption guidance](MIGRATIONS.md) and the [changelog](CHANGELOG.md). The [Writing Desk adapter](https://github.com/ripetap/examples/pull/21) is integrated into the examples repository's `dev`, with a pinned source revision and SDK version.
 
 ```html
 <link rel="stylesheet" href="./assets/tokens.css">
@@ -83,13 +83,13 @@ Set `data-theme="light"` on the root to use the light theme; dark is the default
 
 ## Sources and validation
 
-Authoritative sources are `tokens/tokens.json`, `icons/catalog.json`, `standards/`, `components/` and `locales/en.json`. Do not edit generated files. Brand geometry comes from [the XU website source](https://github.com/xu-language/website/tree/8d36bb410511f12429a12c8596d672e5e0b5a29f/brand), under [Xu Commercial License 1.0](LICENSE) (free for personal, non-commercial, and evaluation use; commercial, production, and AI/ML training uses require a separate written commercial license — see [xulang.org](https://xulang.org)). General icons are original to this repository. The license does not grant XU brand endorsement.
+Authoritative sources are `tokens/tokens.json`, `icons/catalog.json`, `standards/`, `components/` and `locales/en.json`. Do not edit generated files. Brand geometry comes from [the XU website source](https://github.com/ripetap/website/tree/8d36bb410511f12429a12c8596d672e5e0b5a29f/brand), under [Xu Commercial License 1.0](LICENSE) (free for personal, non-commercial, and evaluation use; commercial, production, and AI/ML training uses require a separate written commercial license — see [xulang.org](https://xulang.org)). General icons are original to this repository. The license does not grant XU brand endorsement.
 
 `npm run check` validates tokens, defined contrast combinations, safe SVG geometry, both language inventories and links, JavaScript syntax, token references, archives and the HTTP preview. CI runs Chromium, Firefox and WebKit behavior checks, dual-theme axe scans and fixed-environment Chromium visual comparisons. See [browser acceptance](tests/browser/README.md).
 
 Automated checks are not WCAG certification. Actual screen-reader speech acceptance is deferred at the user's request and remains **unverified**. Native verification covers macOS arm64 editing and themes; Windows, Linux and native screen-reader support remain unverified.
 
-Pages deploys only after `main` passes build and browser acceptance. The intended address is `https://xu-language.github.io/xu-ui-design/`; a successful deployment must be confirmed before treating it as a live entry point. Changes go through a PR to `dev` first, then an authorized release to `main`. Roll back by reverting source and redeploying, without rewriting shared history.
+Pages deploys only after `main` passes build and browser acceptance. The intended address is `https://ripetap.github.io/xu-ui-design/`; a successful deployment must be confirmed before treating it as a live entry point. Changes go through a PR to `dev` first, then an authorized release to `main`. Roll back by reverting source and redeploying, without rewriting shared history.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes.
 

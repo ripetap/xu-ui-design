@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.md) · [简体中文](CONTRIBUTING.zh-CN.md)
 
-Follow the [XU repository rules](https://github.com/xu-language/website/blob/dev/.github/REPOSITORY_RULES.md). Fetch first, preserve local work and create a task branch from the latest `origin/dev`. Validate, commit explicit paths, push and open a PR to `dev`. Merging requires authorization. Release to `main` only after integration and validation in `dev` and release authorization.
+Follow the [XU repository rules](https://github.com/ripetap/website/blob/dev/.github/REPOSITORY_RULES.md). Fetch first, preserve local work and create a task branch from the latest `origin/dev`. Validate, commit explicit paths, push and open a PR to `dev`. Merging requires authorization. Release to `main` only after integration and validation in `dev` and release authorization.
 
 ## Public sources and local material
 

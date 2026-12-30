@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.md) · [简体中文](CONTRIBUTING.zh-CN.md)
 
-遵守 [XU 仓库管理规范](https://github.com/xu-language/website/blob/dev/.github/REPOSITORY_RULES.md)。所有开发从新获取的 `origin/dev` 建立任务分支，通过 PR 合入 `dev`；获得发布授权后再推进 `main`。初始化分支只提供最小基线，产品实现不直接推到长期分支。
+遵守 [XU 仓库管理规范](https://github.com/ripetap/website/blob/dev/.github/REPOSITORY_RULES.md)。所有开发从新获取的 `origin/dev` 建立任务分支，通过 PR 合入 `dev`；获得发布授权后再推进 `main`。初始化分支只提供最小基线，产品实现不直接推到长期分支。
 
 ## 公开内容与本机资料
 
