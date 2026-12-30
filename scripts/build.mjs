@@ -69,8 +69,8 @@ async function emitEcosystemIntegration(outDir, pkgMeta, tok, iconList, stdList,
     category: 'standard',
     locales: ['en', 'zh'],
     tagline: {
-      en: 'Design standards, semantic tokens, 60 SVG icons & 18 component contracts',
-      zh: '设计规范、语义 Token、60 枚 SVG 图标与 18 项组件交互契约',
+      en: 'Design standards, semantic tokens, 60 SVG icons & 19 component contracts',
+      zh: '设计规范、语义 Token、60 枚 SVG 图标与 19 项组件交互契约',
     },
     metrics: [
       { value: `${stdList.length} Docs`, label: { en: 'Bilingual Standards', zh: '双语设计规范' } },
@@ -105,7 +105,7 @@ async function emitEcosystemIntegration(outDir, pkgMeta, tok, iconList, stdList,
   }
 
   // Generate 1200x630 PNG OG card aligned with site-kit/og_gen.py
-  const ogBadges = ['14 Standards', 'Semantic Tokens', '60 SVG Icons', '18 Contracts'];
+  const ogBadges = ['14 Standards', 'Semantic Tokens', '60 SVG Icons', '19 Contracts'];
   let ogBadgeX = 88;
   const ogBadgeSvg = ogBadges.map((label) => {
     const w = Math.max(120, label.length * 10.5 + 34);
@@ -180,7 +180,7 @@ async function emitEcosystemIntegration(outDir, pkgMeta, tok, iconList, stdList,
     + `Sitemap: ${domain}/sitemap.xml\n# llms.txt: ${domain}/llms.txt\n`
   );
   await writeFile(new URL('llms.txt', outDir),
-    `# XUUI Design System\n\n> Official interface design standards, semantic tokens, 60 SVG icons, and 18 interactive WCAG AA component contracts for the Xu ecosystem.\n\n- Showcase: ${domain}/\n- English Showcase: ${domain}/?lang=en\n- Chinese Showcase: ${domain}/?lang=zh-CN\n- Repository: https://github.com/ripetap/xu-ui-design\n- Version: ${pkgMeta.version}\n- Tokens JSON: ${domain}/tokens/tokens.json\n- Native Xu Tokens: ${domain}/xu/xuui_tokens/mod.xu\n- Parent Ecosystem: https://xulang.org/ (LLM index: https://xulang.org/llms.txt)\n`
+    `# XUUI Design System\n\n> Official interface design standards, semantic tokens, 60 SVG icons, and 19 interactive WCAG AA component contracts for the Xu ecosystem.\n\n- Showcase: ${domain}/\n- English Showcase: ${domain}/?lang=en\n- Chinese Showcase: ${domain}/?lang=zh-CN\n- Repository: https://github.com/ripetap/xu-ui-design\n- Version: ${pkgMeta.version}\n- Tokens JSON: ${domain}/tokens/tokens.json\n- Native Xu Tokens: ${domain}/xu/xuui_tokens/mod.xu\n- Parent Ecosystem: https://xulang.org/ (LLM index: https://xulang.org/llms.txt)\n`
   );
   await writeFile(new URL('_headers', outDir),
     `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n/manifest.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=300\n\n/search-index-*.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=300\n\n/tokens/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n`

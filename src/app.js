@@ -40,7 +40,7 @@ const ecoColumns = [
     ]],
     ['规范与设计', [
       ['XUN 配置记法', 'xun.xulang.org', `https://xun.xulang.org/${ecoSuffix}`, '无引号现代配置记法与显式类型', 'xun'],
-      ['XUUI 设计系统', '#/', '#/overview', '语义 Token、60 图标与 18 项组件契约', 'ui'],
+      ['XUUI 设计系统', '#/', '#/overview', '语义 Token、60 图标与 19 项组件契约', 'ui'],
     ]],
   ],
   [
@@ -344,15 +344,17 @@ function openDialog(content, trigger) {
   $('[autofocus]', dialog)?.focus();
 }
 
+const modalClose = (label, attrs = 'data-close-dialog') => `<button type="button" class="xu-modal-close" ${attrs} aria-label="${label}"><span class="xu-modal-close-dot"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 2.6 7.4 7.4M7.4 2.6 2.6 7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button>`;
+
 function confirmDemo(trigger) {
-  openDialog(`<div class="dialog-heading"><h2 id="dialog-title">确认删除演示项目？</h2></div><p class="muted" id="dialog-description">这是组件行为演示。确认后仅显示一条反馈，不会删除任何真实项目或文件。</p><div class="row">${button('取消','data-close-dialog autofocus')}${button('确认演示','id="confirm-demo-action"','danger')}</div>`, trigger);
+  openDialog(`<div class="dialog-heading">${modalClose('关闭确认窗口')}<h2 id="dialog-title">确认删除演示项目？</h2></div><p class="muted" id="dialog-description">这是组件行为演示。确认后仅显示一条反馈，不会删除任何真实项目或文件。</p><div class="row">${button('取消','data-close-dialog autofocus')}${button('确认演示','id="confirm-demo-action"','danger')}</div>`, trigger);
   dialog.setAttribute('aria-describedby', 'dialog-description');
   $('#confirm-demo-action').addEventListener('click', () => { dialog.close(); notify('已完成确认交互演示，未删除真实资源。'); });
 }
 
 function createProject(trigger) {
   dialog.setAttribute('aria-describedby','create-project-description');
-  openDialog(`<div class="dialog-heading"><h2 id="dialog-title">创建演示项目</h2>${button(icon('x'),'data-close-dialog aria-label="关闭创建窗口"','ghost icon-only')}</div>
+  openDialog(`<div class="dialog-heading">${modalClose('关闭创建窗口')}<h2 id="dialog-title">创建演示项目</h2></div>
     <p id="create-project-description" class="small muted">仅在当前页面保留，刷新会重置。不创建真实仓库。</p>
     <form id="create-project-form" class="field-stack" novalidate><div class="xu-field"><label for="create-project-name">项目名称（必填）</label><input id="create-project-name" class="xu-input" maxlength="40" required aria-describedby="create-project-help create-project-error" autofocus><p id="create-project-help" class="xu-help">使用 1–40 个字符，完成后会定位到新记录。</p><p id="create-project-error" class="xu-error"></p></div><div class="row">${button('取消','data-close-dialog')}<button type="submit" class="xu-button primary">创建并定位 ${icon('arrow-right')}</button></div></form>`,trigger);
   const input=$('#create-project-name'),error=$('#create-project-error');
@@ -380,7 +382,7 @@ function iconDetail(name, trigger) {
   const item = data.icons.find((entry) => entry.name === name);
   const source = svgSource(item);
   dialog.removeAttribute('aria-describedby');
-  openDialog(`<div class="dialog-heading"><div><h2 id="dialog-title">${item.label}</h2><span class="mono small muted">${item.name}</span></div>${button(icon('x'),'data-close-dialog aria-label="关闭图标详情" autofocus','ghost icon-only')}</div><div class="icon-enlarged">${icon(item.name)}</div><p class="small muted">${item.category} / 24 × 24 / 1.5 stroke<br>复制用于装饰的内联 SVG；仅图标按钮仍须提供可访问名称。</p><label for="icon-source" class="small">SVG 源码</label><textarea id="icon-source" class="xu-textarea source-code" readonly spellcheck="false">${esc(source)}</textarea><div class="row">${button(`${icon('copy')}复制 SVG`,'id="copy-icon"','primary')}<a class="xu-button" href="./icons/${item.name}.svg" download="${item.name}.svg">${icon('download')}下载 SVG</a></div>`, trigger);
+  openDialog(`<div class="dialog-heading">${modalClose('关闭图标详情', 'data-close-dialog autofocus')}<div><h2 id="dialog-title">${item.label}</h2><span class="mono small muted">${item.name}</span></div></div><div class="icon-enlarged">${icon(item.name)}</div><p class="small muted">${item.category} / 24 × 24 / 1.5 stroke<br>复制用于装饰的内联 SVG；仅图标按钮仍须提供可访问名称。</p><label for="icon-source" class="small">SVG 源码</label><textarea id="icon-source" class="xu-textarea source-code" readonly spellcheck="false">${esc(source)}</textarea><div class="row">${button(`${icon('copy')}复制 SVG`,'id="copy-icon"','primary')}<a class="xu-button" href="./icons/${item.name}.svg" download="${item.name}.svg">${icon('download')}下载 SVG</a></div>`, trigger);
   $('#copy-icon').addEventListener('click', (event) => copy(source, $('#icon-source'),event.currentTarget));
 }
 
@@ -580,7 +582,7 @@ function openQuickSearch(trigger) {
   if (dialog.open) return;
   if (searchDialog.open) { $('#quick-search-input')?.focus(); return; }
   searchOpener = trigger || document.activeElement;
-  searchDialog.innerHTML = `<div class="search-dialog-head"><h2 id="search-dialog-title" class="sr-only">全局搜索</h2>${icon('search')}<input id="quick-search-input" type="search" class="search-dialog-input" placeholder="搜索标准、组件、图标或 Token…" aria-label="搜索标准、组件、图标或 Token" autocomplete="off"><kbd class="quick-search-kbd">ESC</kbd></div><div class="search-dialog-results" id="quick-search-results" role="listbox" aria-label="搜索结果"></div><div class="search-dialog-foot"><span>↑ ↓ 选择 · Enter 打开 · Esc 关闭</span></div>`;
+  searchDialog.innerHTML = `<div class="search-dialog-head">${modalClose('关闭全局搜索', 'data-close-search')}<h2 id="search-dialog-title" class="sr-only">全局搜索</h2>${icon('search')}<input id="quick-search-input" type="search" class="search-dialog-input" placeholder="搜索标准、组件、图标或 Token…" aria-label="搜索标准、组件、图标或 Token" autocomplete="off"><kbd class="quick-search-kbd">ESC</kbd></div><div class="search-dialog-results" id="quick-search-results" role="listbox" aria-label="搜索结果"></div><div class="search-dialog-foot"><span>↑ ↓ 选择 · Enter 打开 · Esc 关闭</span></div>`;
   searchDialog.showModal();
   const input = $('#quick-search-input');
   input.focus();
@@ -595,7 +597,7 @@ function openQuickSearch(trigger) {
 
 $('#quick-search-toggle')?.addEventListener('click', (event) => openQuickSearch(event.currentTarget));
 searchDialog?.addEventListener('click', (event) => {
-  if (event.target === searchDialog) { searchDialog.close(); return; }
+  if (event.target === searchDialog || event.target.closest('[data-close-search]')) { searchDialog.close(); return; }
   const btn = event.target.closest('[data-search-idx]');
   if (btn) selectQuickSearch(Number(btn.dataset.searchIdx));
 });
@@ -660,7 +662,7 @@ document.addEventListener('click', (event) => {
   if (target.matches('[data-project]')) {
     const project = projects.find((item) => item.name === target.dataset.project);
     dialog.removeAttribute('aria-describedby');
-    openDialog(`<div class="dialog-heading"><h2 id="dialog-title">项目详情 · 演示</h2>${button(icon('x'),'data-close-dialog aria-label="关闭项目详情" autofocus','ghost icon-only')}</div><h3>${esc(project.name)}</h3><p class="muted">${esc(project.description)}</p><p class="small">平台：${project.platform}<br>更新日期：${project.date}</p><div class="xu-alert info">${icon('info')}<p>此记录仅用于展示列表与详情交互，不对应实际仓库。</p></div>`, target);
+    openDialog(`<div class="dialog-heading">${modalClose('关闭项目详情', 'data-close-dialog autofocus')}<h2 id="dialog-title">项目详情 · 演示</h2></div><h3>${esc(project.name)}</h3><p class="muted">${esc(project.description)}</p><p class="small">平台：${project.platform}<br>更新日期：${project.date}</p><div class="xu-alert info">${icon('info')}<p>此记录仅用于展示列表与详情交互，不对应实际仓库。</p></div>`, target);
   }
   const hash = target.getAttribute('href');
   if (hash?.startsWith('#/')) {

@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
 
+## 0.2.0
+
+- Add the 19th component contract `windowcontrols` (`components/windowcontrols.md` / `.zh-CN.md`): a unified top-left `32×32 px` (`r = 8 px` on all 4 outer corners) window control square vertically centered in the top bar with equal top, bottom, and left margin (`m = (bar_h - 32) / 2`). At rest it displays the application's official logo resource; on hover/focus it reveals a seamless neutral-gray joined button group (`gap = 0`, fixed equal sizes, no hover scaling) coloring only the hovered/focused button, with optional system-level omission of `min`, `max`, and `pin`.
+- Unify modal, dialog, and overlay dismissal in `Dialog` (`components/dialog.md` / `.zh-CN.md`, `standards/09-feedback.md`, `standards/10-patterns.md`): a single top-left `32×32 px` (`r = 8 px`) gray-to-red Close button centered in the modal header with `--xu-win-left-inset` clearance.
+- Add `--xu-win-*` base and dual-theme window control tokens in `tokens/tokens.json` and sync native bindings into `xu/xuui_tokens/mod.xu` (verified through XU SDK `0.21.4`).
+
 ## 0.1.1
 
 - Separate foreground cinnabar accents (`--xu-brand`) from solid brand fills (`--xu-brand-solid`, `--xu-brand-solid-hover`, `--xu-brand-solid-pressed`, `--xu-on-brand-solid`), giving dark-theme primary buttons, checked switches, checkboxes and count badges deep cinnabar fills with white text (≥ 4.70:1 contrast) and syncing `xu/xuui_tokens/mod.xu` (verified on XU `0.20.6`).

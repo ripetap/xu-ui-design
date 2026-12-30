@@ -15,7 +15,7 @@ Feedback stays close to where something happened. Critical errors and informatio
 
 ## Dialogs
 
-Use dialog.showModal() to enter the browser's top layer. Link the title through aria-labelledby and, when needed, a short description of the consequence through aria-describedby. When the dialog opens, focus moves inside it. Tab must not escape to the background. Escape closes it and returns focus to the trigger. For dangerous actions, focus Cancel by default. Do not nest another confirmation dialog inside a dialog.
+Use dialog.showModal() to enter the browser's top layer. Link the title through aria-labelledby and, when needed, a short description of the consequence through aria-describedby. Every modal dialog, sheet, and overlay window places its single Close control strictly at the **top-left corner (`top = m`, `left = m`, `m = (hdr_h - 32) / 2`)** before the heading as one solid `32 x 32 px` rounded-square button (`--xu-win-shell-radius: 8px` on all four corners, no nested dot or outer frame) — **neutral gray at rest (`--xu-win-idle`), turning red (`--xu-win-close`) on hover or focus** — never on the top-right. When the dialog opens, focus moves inside it. Tab must not escape to the background. Escape closes it and returns focus to the trigger. For dangerous actions, focus Cancel by default. Do not nest another confirmation dialog inside a dialog.
 
 The confirmation example in the component showcase is clearly marked "Demo". Confirming only updates the example state and does not delete any real resource.
 

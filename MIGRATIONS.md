@@ -2,6 +2,10 @@
 
 [English](MIGRATIONS.md) · [简体中文](MIGRATIONS.zh-CN.md)
 
+## 0.1.1 → 0.2.0
+
+Update `tokens.css`, `components.css`, `interactions.js`, `site.css` and `xu/xuui_tokens/mod.xu` together. All existing token names, CSS classes, icon identifiers and mount functions remain backward compatible. New base tokens define the unified top-left `32×32 px` window control square and modal header clearance: `win-margin`, `win-logo-size`, `win-zone-size`, `win-modal-size`, `win-shell-radius`, `win-btn-size`, `win-btn-radius`, `win-btn-gap`, `win-btn-step` and `win-left-inset`; new dual-theme tokens define `win-close`, `win-max`, `win-min`, `win-pin`, `win-pin-active`, `win-idle` and their hover/glyph states. Modal headers adopting `Dialog` should move their Close button to the top-left `32×32 px` slot and apply `padding-left: var(--xu-win-left-inset)` on header rows so titles never collide with the Close control.
+
 ## 0.1.1-dev.5 → 0.1.1
 
 Update `tokens.css`, `components.css`, `syntax.js` and `xu/xuui_tokens/mod.xu` together. New solid brand tokens are `brand-solid`, `brand-solid-hover`, `brand-solid-pressed` and `on-brand-solid` (`#ffffff`); existing `brand` and `on-brand` tokens stay intact for backward compatibility. Focus rings on solid primary buttons, checked switches, checkboxes and count badges now use `var(--xu-on-brand-solid)`. Builds now emit the zero-dependency syntax highlighter at `assets/syntax.js` and `assets/en/syntax.js`. `xu/xuui_tokens/mod.xu` exports `brand_solid`, `brand_solid_hover`, `brand_solid_pressed` and `on_brand_solid`, mapping default `accent` and `selection` to solid cinnabar (verified on XU `0.20.6`).

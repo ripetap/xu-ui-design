@@ -319,6 +319,9 @@ test('dialog isolates modal interaction, confirms and restores focus on escape',
   const status=page.locator('[data-dialog-status]');
   await pubBtn.click();
   await expect(modal).toBeVisible();
+  const closeBox=await page.locator('[data-dialog-close]').boundingBox();
+  const titleBox=await page.locator('[data-dialog-title]').boundingBox();
+  expect(closeBox.x+closeBox.width<=titleBox.x+2||closeBox.y+closeBox.height<=titleBox.y+2).toBe(true);
   await expect(page.locator('[data-dialog-cancel]')).toBeFocused();
   await page.locator('[data-dialog-confirm]').click();
   await expect(modal).toBeHidden();
@@ -328,10 +331,15 @@ test('dialog isolates modal interaction, confirms and restores focus on escape',
   await revBtn.click();
   await expect(modal).toBeVisible();
   await expect(page.locator('[data-dialog-confirm]')).toHaveClass(/danger/);
-  await page.keyboard.press('Escape');
+  await page.locator('[data-dialog-close]').click();
   await expect(modal).toBeHidden();
   await expect(revBtn).toBeFocused();
   await expect(status).toContainText('已取消操作');
+
+  await revBtn.click();
+  await page.keyboard.press('Escape');
+  await expect(modal).toBeHidden();
+  await expect(revBtn).toBeFocused();
 });
 
 test('table supports row selection, indeterminate header and inline cell edit',async({page})=>{
@@ -428,8 +436,41 @@ test('markdown renders bold/nested lists cleanly and code blocks copy in place',
   expect(await page.evaluate(()=>window.copiedCode)).toContain('#ui/draw');
 });
 
+test('windowcontrols swaps app logo to 2x2 controls, toggles pin badge and omits disabled buttons',async({page})=>{
+  await visit(page,'windowcontrols');
+  const win=page.locator('[data-winctrl-window]');
+  const pinDot=page.locator('[data-winctrl-pin-dot]');
+  const grid=page.locator('[data-winctrl-grid]');
+  await expect(win).toHaveAttribute('data-reveal','false');
+  await expect(pinDot).toBeHidden();
+  await expect(grid).toHaveAttribute('data-count','4');
+  const kinds=await page.locator('[data-winctrl-btn]').evaluateAll(els=>els.map(el=>el.dataset.winctrlBtn));
+  expect(kinds).toEqual(['close','max','min','pin']);
+  await page.locator('[data-winctrl-corner]').hover();
+  await expect(win).toHaveAttribute('data-reveal','true');
+  await page.locator('[data-winctrl-btn="pin"]').click();
+  await expect(page.locator('[data-winctrl-btn="pin"]')).toHaveAttribute('aria-pressed','true');
+  await expect(pinDot).toBeVisible();
+  for(const key of ['min','max','pin']) await page.locator(`[data-winctrl-policy="${key}"]`).uncheck();
+  await expect(grid).toHaveAttribute('data-count','1');
+  await expect(page.locator('[data-winctrl-btn]')).toHaveCount(1);
+  await expect(page.locator('[data-winctrl-btn="close"]')).toBeVisible();
+  for(const key of ['min','max','pin']) await page.locator(`[data-winctrl-policy="${key}"]`).check();
+  await expect(grid).toHaveAttribute('data-count','4');
+  await expect(page.locator('[data-winctrl-btn]')).toHaveCount(4);
+  await page.locator('[data-winctrl-kind="modal"]').click();
+  await expect(win).toHaveAttribute('data-kind','modal');
+  await expect(grid).toHaveAttribute('data-count','1');
+  await expect(page.locator('[data-winctrl-btn]')).toHaveCount(1);
+  await expect(page.locator('[data-winctrl-btn="close"]')).toBeVisible();
+  for(const key of ['min','max','pin']) await expect(page.locator(`[data-winctrl-policy="${key}"]`)).toBeDisabled();
+  await page.locator('[data-winctrl-kind="app"]').click();
+  await expect(win).toHaveAttribute('data-kind','app');
+  await expect(page.locator('[data-winctrl-btn]')).toHaveCount(4);
+});
+
 for(const theme of ['dark','light']) {
-  for(const id of ['menu','tabs','table','tree','splitter','workspace','input','richtext','button','switch','radio','slider','feedback','progress','badge','dialog','chart','phone']) {
+  for(const id of ['menu','tabs','table','tree','splitter','workspace','windowcontrols','input','richtext','button','switch','radio','slider','feedback','progress','badge','dialog','chart','phone']) {
     test(`axe and narrow reflow: ${id} / ${theme}`,async({page})=>{
       await page.addInitScript(value=>localStorage.setItem('xu-ui-theme',value),theme);
       await page.setViewportSize({width:320,height:800});await visit(page,id);

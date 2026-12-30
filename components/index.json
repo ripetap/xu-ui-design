@@ -358,5 +358,25 @@
       "en": "widgets.Workspace / widgets.SplitView; native multi-canvas host docking, OLE / Cocoa drag-and-drop protocol bridging with platform drop targets.",
       "zh-CN": "widgets.Workspace / widgets.SplitView；原生多画布宿主停靠容器，桥接 Win32 OLE / macOS Cocoa 系统级拖放协议与目标注册。"
     }
+  },
+  {
+    "id": "windowcontrols",
+    "title": {
+      "en": "Window controls",
+      "zh-CN": "桌面窗口控制"
+    },
+    "group": {
+      "en": "Layout",
+      "zh-CN": "布局"
+    },
+    "summary": {
+      "en": "Top-left app LOGO revealing a seamless gray rounded square of 1..4 equal joined buttons that color individually on hover",
+      "zh-CN": "左上角应用 LOGO 悬停切换为无缝拼接的灰色圆角正方形按钮组，悬停哪个着色哪个"
+    },
+    "standard": "10-patterns",
+    "native": {
+      "en": "xuui_tokens.win_ctrl_* metrics and colors paired with WindowControlPolicy, win_ctrl_slots, win_ctrl_slot_pos, and win_ctrl_hit_btn; reads XUOS /tmp/desktop.conf or hosted ~/.config/xu/window_controls.conf (%APPDATA%\\xu\\window_controls.conf) plus XU_WIN_CTRL_MIN/MAX/PIN overrides.",
+      "zh-CN": "xuui_tokens.win_ctrl_* 度量与色值配合 WindowControlPolicy、win_ctrl_slots、win_ctrl_slot_pos 与 win_ctrl_hit_btn；读取 XUOS /tmp/desktop.conf 或宿主 ~/.config/xu/window_controls.conf（%APPDATA%\\xu\\window_controls.conf）及 XU_WIN_CTRL_MIN/MAX/PIN 覆盖。"
+    }
   }
 ]

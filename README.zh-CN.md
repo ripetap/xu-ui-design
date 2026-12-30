@@ -4,7 +4,7 @@
 
 XU 生态的 UI 设计标准库：**标准文档、设计 Token、SVG 图标、可操作的效果展厅**。
 
-当前开发版本为 `0.1.1`，正式基线为 `0.1.0`。浏览器提供 18 份组件契约与交互实现；原生适配（`xu/xuui_tokens/mod.xu`）提供对齐 XU SDK 0.14.3+（已验证至 0.20.6）的完整 `Styles`、`Editor`、`Chart`、`Frame` 与 `Phone` Token 映射，其他原生组件须按实际 SDK 验证。
+当前正式版本为 `0.2.0`，正式基线为 `0.2.0`。浏览器提供 19 份组件契约与交互实现；原生适配（`xu/xuui_tokens/mod.xu`）提供对齐 XU SDK 0.14.3+（已验证至 0.21.4）的完整 `Styles`、`Editor`、`Chart`、`Frame` 与 `Phone` Token 映射，其他原生组件须按实际 SDK 验证。
 
 ## 运行效果展示
 
@@ -26,7 +26,7 @@ npm run dev
 | 总览 | XU 品牌、工作区预览、亮／暗主题切换 |
 | 标准文档 | 14 篇标准、分组检索、篇内目录、在线阅读、Markdown 下载 |
 | 基础与 Token | 双主题色值、复制 CSS 变量、对比度、排版、间距 |
-| 组件实验室 | 18 份独立契约：按钮、输入、反馈、菜单、页签、分页表格、树、分栏、画布图表、开关、单选、滑块、进度条、徽标、模态框、移动端外壳、富文本与拖拽工作区 |
+| 组件实验室 | 19 份独立契约：按钮、输入、反馈、菜单、页签、分页表格、树、分栏、画布图表、开关、单选、滑块、进度条、徽标、模态框、移动端外壳、富文本、拖拽工作区与桌面窗口控制 |
 | ICON | 60 个 SVG、语义分组、双语名称、检视区、四档尺寸、复制和下载 |
 | 动效与反馈 | XU 落印回执、连续页签、按需展开，跟随系统减少动态效果 |
 | 页面模式 | 本地设置保存、项目检索与状态筛选、排序、详情、原位创建与新增行定位、空状态 |
@@ -61,8 +61,8 @@ npm run build
 - `standards/*.md`、`components/*.md`：标准与组件契约。
 - `assets/motion.css`／`assets/motion.js`：动效样式与可取消的确认、归位和状态反馈。
 - `assets/interactions.js`：可卸载的菜单、页签、表格、树和分栏行为。
-- `xu/xuui_tokens/mod.xu`：SDK 0.14.3+（已验证至 0.20.6）完整 `Styles`（`button`、`checkbox`、`input`、`text_area`、`progress`、`scroll`）、`Editor`、`Chart` 与 `Phone` Token。
-- `downloads/xu-ui-resources-0.1.1.tar.gz`、`SHA256SUMS` 和 `manifest.json`：版本资源包与来源、校验信息。
+- `xu/xuui_tokens/mod.xu`：SDK 0.14.3+（已验证至 0.21.4）完整 `Styles`（`button`、`checkbox`、`input`、`text_area`、`progress`、`scroll`）、`Editor`、`Chart` 与 `Phone` Token。
+- `downloads/xu-ui-resources-0.2.0.tar.gz`、`SHA256SUMS` 和 `manifest.json`：版本资源包与来源、校验信息。
 
 接入与回退见 [MIGRATIONS.md](MIGRATIONS.zh-CN.md)，版本变更见 [CHANGELOG.md](CHANGELOG.zh-CN.md)。
 

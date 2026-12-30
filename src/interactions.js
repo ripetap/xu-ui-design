@@ -782,6 +782,7 @@ export function mountPhone(root) {
     dialogCancelBtn?.focus();
   };
   openDialogBtn?.addEventListener('click', () => openDialog(openDialogBtn), opts);
+  root.querySelector('[data-phone-dialog-close]')?.addEventListener('click', () => closeDialog(true), opts);
   dialogCancelBtn?.addEventListener('click', () => closeDialog(true), opts);
   dialogConfirmBtn?.addEventListener('click', () => {
     archivedDone = true;
@@ -1439,5 +1440,191 @@ export function mountWorkspace(root) {
   }, opts);
 
   render(false);
+  return () => { abort.abort(); disposeMotion(root); };
+}
+
+export function mountWindowControls(root) {
+  const abort = new AbortController();
+  const opts = { signal: abort.signal };
+  const win = root.querySelector('[data-winctrl-window]');
+  const corner = root.querySelector('[data-winctrl-corner]');
+  const pinDot = root.querySelector('[data-winctrl-pin-dot]');
+  const miniGrid = root.querySelector('[data-winctrl-mini-grid]');
+  const grid = root.querySelector('[data-winctrl-grid]');
+  const pinBadge = root.querySelector('[data-winctrl-pin-badge]');
+  const titleEl = root.querySelector('[data-winctrl-title]');
+  const stateBadge = root.querySelector('[data-winctrl-state-badge]');
+  const countTag = root.querySelector('[data-winctrl-count-tag]');
+  const mapEl = root.querySelector('[data-winctrl-map]');
+  const confEl = root.querySelector('[data-winctrl-conf]');
+  const statusEl = root.querySelector('[data-winctrl-status]');
+  const kindBtns = all(root, '[data-winctrl-kind]');
+  const lockBtn = root.querySelector('[data-winctrl-lock]');
+  const togglePinBtn = root.querySelector('[data-winctrl-toggle-pin]');
+  const resetBtn = root.querySelector('[data-winctrl-reset]');
+  const policyInputs = all(root, '[data-winctrl-policy]');
+
+  const policy = { min: true, max: true, pin: true };
+  let winKind = 'app';
+  let pinned = false;
+  let winState = 'normal';
+  let locked = false;
+  let hovered = false;
+
+  const glyphSvg = (kind) => {
+    if (kind === 'close') return '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 2.6 7.4 7.4M7.4 2.6 2.6 7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    if (kind === 'max') return winState === 'maximized'
+      ? '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2.3" y="3.2" width="4.5" height="4.5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.8 2.2h4v4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>'
+      : '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2.3v5.4M2.3 5h5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    if (kind === 'min') return '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.3 5h5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    return '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.2 2.4h3.6l-.5 2.4 1.1 1.1H2.6l1.1-1.1-.5-2.4ZM5 5.9v2.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  };
+
+  const labelOf = (kind) => {
+    if (kind === 'close') return '关闭窗口';
+    if (kind === 'max') return winState === 'maximized' ? '还原窗口' : '最大化窗口';
+    if (kind === 'min') return '最小化窗口';
+    return pinned ? '取消固顶' : '固顶窗口';
+  };
+
+  const shortOf = (kind) => {
+    if (kind === 'close') return '关闭';
+    if (kind === 'max') return winState === 'maximized' ? '还原' : '最大化';
+    if (kind === 'min') return '最小化';
+    return '固顶';
+  };
+
+  const slotList = () => {
+    if (winKind === 'modal') return ['close'];
+    const slots = ['close'];
+    if (policy.max) slots.push('max');
+    if (policy.min) slots.push('min');
+    if (policy.pin) slots.push('pin');
+    return slots;
+  };
+
+  const trigger = (kind) => {
+    if (kind === 'close') {
+      winState = 'closed';
+      statusEl.textContent = '已触发关闭动作（演示窗口已隐藏，可点击恢复默认窗口）。';
+    } else if (kind === 'max') {
+      winState = winState === 'maximized' ? 'normal' : 'maximized';
+      statusEl.textContent = winState === 'maximized' ? '已切换为最大化状态。' : '已从最大化还原为正常窗口。';
+    } else if (kind === 'min') {
+      winState = 'minimized';
+      statusEl.textContent = '已触发最小化动作（演示）。';
+    } else if (kind === 'pin') {
+      pinned = !pinned;
+      statusEl.textContent = pinned ? '已开启窗口固顶：静止 LOGO 右下角显示蓝点徽标。' : '已取消窗口固顶。';
+    }
+    render();
+  };
+
+  const render = () => {
+    const slots = slotList();
+    const count = slots.length;
+    const isModal = winKind === 'modal';
+    win.dataset.kind = winKind;
+    win.dataset.state = winState;
+    win.dataset.pinned = String(!isModal && pinned);
+    win.dataset.reveal = String(locked || hovered);
+    pinDot.hidden = isModal || !pinned;
+    pinBadge.hidden = isModal || !pinned;
+    if (titleEl) titleEl.textContent = isModal ? '确认发布（模态窗口）' : 'Forge';
+    stateBadge.textContent = winState === 'maximized' ? '已最大化' : winState === 'minimized' ? '已最小化' : winState === 'closed' ? '已关闭' : '正常';
+    countTag.textContent = `${count} / 4 已构造`;
+    kindBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.winctrlKind === winKind)));
+    lockBtn.setAttribute('aria-pressed', String(locked));
+    togglePinBtn.setAttribute('aria-pressed', String(pinned));
+    togglePinBtn.disabled = isModal;
+
+    miniGrid.dataset.count = String(count);
+    miniGrid.innerHTML = slots.map((kind) => `<span class="winctrl-mini-btn" data-kind="${kind}" data-active="${String(kind === 'pin' && pinned)}">${glyphSvg(kind)}</span>`).join('');
+
+    grid.dataset.count = String(count);
+    grid.innerHTML = slots.map((kind) => {
+      const pressed = kind === 'pin' ? ` aria-pressed="${String(pinned)}"` : '';
+      return `<button type="button" class="winctrl-btn" data-winctrl-btn="${kind}" data-active="${String(kind === 'pin' && pinned)}" aria-label="${labelOf(kind)}"${pressed}>${glyphSvg(kind)}</button>`;
+    }).join('');
+
+    const slotNames = count === 1
+      ? ['居中：关闭']
+      : count === 2
+        ? [`左：${shortOf(slots[0])}`, `右：${shortOf(slots[1])}`]
+        : count === 3
+          ? [`左上：${shortOf(slots[0])}`, `右上：${shortOf(slots[1])}`, `左下：${shortOf(slots[2])}`]
+          : [`左上：${shortOf(slots[0])}`, `右上：${shortOf(slots[1])}`, `左下：${shortOf(slots[2])}`, `右下：${shortOf(slots[3])}`];
+    mapEl.textContent = slotNames.join(' · ');
+    confEl.textContent = `winctrl_min = ${policy.min ? 1 : 0}\nwinctrl_max = ${policy.max ? 1 : 0}\nwinctrl_pin = ${policy.pin ? 1 : 0}`;
+    policyInputs.forEach((input) => {
+      input.checked = policy[input.dataset.winctrlPolicy];
+      input.disabled = isModal;
+    });
+  };
+
+  kindBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      winKind = btn.dataset.winctrlKind === 'modal' ? 'modal' : 'app';
+      winState = 'normal';
+      locked = false;
+      hovered = false;
+      statusEl.textContent = winKind === 'modal'
+        ? '已切换为模态窗口模式：左上角常驻单个圆角正方形关闭按钮，默认灰色、悬停变红，右侧不放关闭按钮。'
+        : '已切换为主窗口模式：静止展示应用 LOGO，悬停切换为无缝拼接的灰色圆角正方形，移到哪个着色哪个。';
+      render();
+    }, opts);
+  });
+
+  grid.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-winctrl-btn]');
+    if (btn) trigger(btn.dataset.winctrlBtn);
+  }, opts);
+
+  corner.addEventListener('pointerenter', () => { hovered = true; render(); }, opts);
+  corner.addEventListener('pointerleave', () => { hovered = false; render(); }, opts);
+  corner.addEventListener('click', (event) => {
+    const mini = event.target.closest('.winctrl-mini-btn');
+    if (mini) trigger(mini.dataset.kind);
+  }, opts);
+
+  policyInputs.forEach((input) => {
+    input.addEventListener('change', () => {
+      policy[input.dataset.winctrlPolicy] = input.checked;
+      const count = slotList().length;
+      statusEl.textContent = `已更新系统构造策略：当前构造 ${count} 个按钮。`;
+      render();
+    }, opts);
+  });
+
+  lockBtn.addEventListener('click', () => {
+    locked = !locked;
+    statusEl.textContent = locked ? '已锁定展开 2×2 检视态。' : '已恢复静止 LOGO 态。';
+    render();
+  }, opts);
+
+  togglePinBtn.addEventListener('click', () => trigger('pin'), opts);
+
+  resetBtn.addEventListener('click', () => {
+    policy.min = true;
+    policy.max = true;
+    policy.pin = true;
+    winKind = 'app';
+    pinned = false;
+    winState = 'normal';
+    locked = false;
+    hovered = false;
+    statusEl.textContent = '已恢复默认窗口与全部 4 个控制按钮。';
+    render();
+  }, opts);
+
+  root.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && locked) {
+      locked = false;
+      statusEl.textContent = '已恢复静止 LOGO 态。';
+      render();
+    }
+  }, opts);
+
+  render();
   return () => { abort.abort(); disposeMotion(root); };
 }

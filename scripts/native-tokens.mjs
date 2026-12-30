@@ -2,7 +2,7 @@
 export function nativeTokens(tokens) {
   const rgb = hex => hex.slice(1).match(/../g).slice(0,3).map(part=>parseInt(part,16)).join(',');
   const rgba = hex => hex.slice(1).match(/../g).slice(0,4).map(part=>parseInt(part,16)).join(',');
-  const roles=['canvas','surface','elevated','subtle','border','text','muted','brand','brand-hover','brand-pressed','brand-solid','brand-solid-hover','brand-solid-pressed','on-brand-solid','brand-soft','focus','control-border','control-pressed','on-brand','success','success-soft','warning','warning-soft','danger','danger-soft','info','info-soft','chart-1','chart-2','chart-3','chart-4','chart-5','chart-6','chart-7','chart-8'];
+  const roles=['canvas','surface','elevated','subtle','border','text','muted','brand','brand-hover','brand-pressed','brand-solid','brand-solid-hover','brand-solid-pressed','on-brand-solid','brand-soft','focus','control-border','control-pressed','on-brand','success','success-soft','warning','warning-soft','danger','danger-soft','info','info-soft','chart-1','chart-2','chart-3','chart-4','chart-5','chart-6','chart-7','chart-8','win-close','win-close-hover','win-close-glyph','win-max','win-max-hover','win-max-glyph','win-min','win-min-hover','win-min-glyph','win-pin','win-pin-hover','win-pin-glyph','win-pin-active','win-pin-active-hover','win-pin-active-glyph','win-idle','win-idle-glyph'];
   const functions=roles.map(role=>`pub fn ${role.replaceAll('-','_')}(dark bool) draw.Color {
     if dark { << draw.rgb(${rgb(tokens.themes.dark[role])}) }
     << draw.rgb(${rgb(tokens.themes.light[role])})
@@ -89,6 +89,47 @@ pub fn phone_progress_height() f64 {
 
 pub fn phone_dialog_radius() f64 {
     << 16.0
+}
+
+// Unified desktop window chrome and 2x2 hover-reveal control metrics.
+pub fn win_ctrl_margin() f64 {
+    << 6.0
+}
+
+pub fn win_ctrl_logo_size() f64 {
+    << 32.0
+}
+
+pub fn win_ctrl_zone_size() f64 {
+    << 32.0
+}
+
+pub fn win_ctrl_modal_size() f64 {
+    << 32.0
+}
+
+pub fn win_ctrl_shell_radius() f64 {
+    << 8.0
+}
+
+pub fn win_ctrl_btn_size() f64 {
+    << 16.0
+}
+
+pub fn win_ctrl_btn_radius() f64 {
+    << 8.0
+}
+
+pub fn win_ctrl_btn_gap() f64 {
+    << 0.0
+}
+
+pub fn win_ctrl_btn_step() f64 {
+    << 16.0
+}
+
+pub fn win_ctrl_left_inset() f64 {
+    << 50.0
 }
 
 pub fn chart_palette(dark bool) []draw.Color {

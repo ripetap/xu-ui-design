@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
 
+## 0.2.0
+
+- 新增第 19 份组件契约 `windowcontrols`（`components/windowcontrols.zh-CN.md` / `.md`）：左上角统一 `32×32 px`（四角 `r = 8 px`）窗口控制方块，在顶栏内上下居中并与左边距等距（`m = (bar_h - 32) / 2`）。默认展示应用官方 LOGO 资源，悬停／聚焦时切换为无缝拼接的灰色按钮组（`gap = 0`、等大固定尺寸、无放大缩放），仅对当前悬停／聚焦按钮着色，并支持系统层级可选省略 `min`、`max`、`pin`。
+- 统一 `Dialog` 模态框与浮层关闭契约（`components/dialog.zh-CN.md` / `.md`、`standards/09-feedback.zh-CN.md`、`standards/10-patterns.zh-CN.md`）：仅在左上角保留单一 `32×32 px`（`r = 8 px`）灰转红关闭按钮，在弹窗标题栏内垂直居中并保留 `--xu-win-left-inset` 左侧避让。
+- 在 `tokens/tokens.json` 中新增 `--xu-win-*` 基础与双主题窗口控制 Token，并同步至原生适配 `xu/xuui_tokens/mod.xu`（已验证至 XU SDK `0.21.4`）。
+
 ## 0.1.1
 
 - 分离暗色前景朱砂强调色（`--xu-brand`）与实心品牌填充 Token（`--xu-brand-solid` / `--xu-brand-solid-hover` / `--xu-brand-solid-pressed` / `--xu-on-brand-solid`），主按钮、选中开关、复选框与计数徽标在暗色下回归正统朱砂红底配纯白字（对比度 ≥ 4.70:1），并同步更新 `xu/xuui_tokens/mod.xu`（已验证至 XU `0.20.6`）。

@@ -33,6 +33,21 @@ Creation opens a named local demo form in the current page. Empty or duplicate n
 
 Explain the current situation, what caused it and the next step available. An initial empty state provides a create entry. A filtered empty state provides clear filters. Do not write "No permission", "Network error" and "No data yet" all as "No data".
 
+## Desktop window chrome and controls
+
+XUOS and every XU desktop application (Forge, Prompt, Horizon, Scope, and future tools) share one unified top-left window chrome pattern so window management remains predictable across macOS, Windows, Linux, and XUOS.
+
+- **Resting state (app LOGO)**: A `32 x 32 px` application LOGO sits vertically centered in the top bar with equal top, bottom, and left margin (`m = (bar_h - 32) / 2`, e.g. `6 px` in a `44 px` bar -> `left_inset = 50 px`, `r = 8 px` on all four corners), rendered from each program's real official logo resource (`assets/logo.png` rasterized from `site/assets/*_mark.svg` in Forge/Prompt/Horizon, `dock_sprites` in XUOS Desktop, `./assets/brand/xu-classic.svg` in Web) rather than a placeholder letter or generic glyph. Do not duplicate the application logo beside this slot. When Always-on-Top (Pin) is active, render a `7 x 7 px` `#2563eb` status dot badge at the bottom-right corner of the idle LOGO.
+- **Hover / focus reveal**: Entering the `32 x 32 px` corner trigger zone (`x = 0..31`, `y = 0..31`) or focusing into the control cluster swaps the LOGO in place with **`1..4` seamlessly joined buttons forming one unified `32 x 32 px` neutral-gray corner block** (fixed equal `16 x 16 px` quadrants, `0 px` gap, no cross split, `TR = 0`, `BL = 0`, `BR = 8 px`, no circular dots and no outer tray box). Hovering or focusing a specific button turns only that button to its semantic color while all buttons remain fixed equal size.
+- **Modal, dialog, and sub-windows**: Every modal dialog, overlay sheet, and secondary window uses the exact same top-left symmetric position (`top = m`, `left = m`, `m = (hdr_h - 32) / 2`) with a single solid **`32 x 32 px` rounded-square Close button (`r = 8 px` on all four corners)** — neutral gray at rest, turning red (`#ff5f57`) on hover or focus. Never place a window Close button on the top-right.
+- **Fixed 2x2 corner mapping**:
+  - Top-Left (slot 0): **Close** (`#ff5f57` / `#e0443e`, glyph `#4d0000`) — mandatory, always constructed.
+  - Top-Right (slot 1): **Maximize / Restore** (`#28c840` / `#1aab29`, glyph `#064e18`) — optional; toggles deterministically back to the exact saved pre-maximize frame and switches to the overlapping-squares Restore glyph when maximized.
+  - Bottom-Left (slot 2): **Minimize** (`#febc2e` / `#d89e24`, glyph `#6b4400`) — optional.
+  - Bottom-Right (slot 3): **Pin / Unpin Always-on-Top** (unpinned `#38bdf8` / `#0284c7`, pushpin `#082f49`; pinned `#2563eb` / `#1d4ed8`, pushpin `#ffffff`) — optional.
+- **System-level optional construction**: Maximize, Minimize, and Pin can be turned off at the OS or desktop policy level (`winctrl_min`, `winctrl_max`, `winctrl_pin` in XUOS `/tmp/desktop.conf` or hosted `~/.config/xu/window_controls.conf` / `%APPDATA%\xu\window_controls.conf`, overridable via `XU_WIN_CTRL_MIN`, `XU_WIN_CTRL_MAX`, and `XU_WIN_CTRL_PIN`). Disabled controls are **not constructed** (no draw, no hitbox, no pointer cursor): `n = 1` fills the full `32 x 32 px` corner block, `n = 2` joins two `16 x 32 px` vertical halves, `n = 3` joins TL/TR/BL `16 x 16 px` quadrants with BR empty, and `n = 4` renders the seamless `32 x 32 px` corner block.
+- **Single-window launch and toolbar zoning**: Desktop workbenches avoid duplicate Always-on-Top toggles elsewhere in the window chrome, keep file-management sidebars collapsed by default where appropriate, allow zero open tabs with an actionable empty state, and partition trailing toolbar controls into clear functional capsules.
+
 ## Adaptation principles
 
 On mobile, keep primary actions and error messages. Forms become a single column. Horizontally scrollable data still has visible headings. Do not scale the desktop canvas down proportionally into an unreadable screenshot. The mobile preview in the examples is a real DOM container, and the whole browser at narrow width must also be checked.
