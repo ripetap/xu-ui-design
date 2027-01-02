@@ -47,6 +47,15 @@ When atomic controls are combined into complete interfaces, follow the predefine
 | Structured list row | `.xu-list`, `.xu-list-row` / `widgets.ListRow` | Title `14 px` / `500` `text`; secondary description `12 px` / `400` `muted`; trailing detail `12 px` `mono` | Three-column grid: `20 px` leading icon → stacked title and description (`2 px` gap) → right-aligned mono detail, badge or `sm` ghost action, with `12 px` (`space-3`) horizontal gap and `48 px` minimum row height |
 | Key-value spec row and split workbench | `.xu-kv`, `.xu-split-panels` / `widgets.SplitView` | Key label `14 px` `text`; value or code `12–14 px` `mono` `muted` | Key-value rows justify space-between with `12 px` (`space-3`) vertical padding and `1 px` top borders; split workbenches pair a `25%–35%` navigation rail with a `65%–75%` main pane without nested same-axis scrollbars |
 
+## Desktop app chrome contract
+
+Standalone desktop apps and built-in OS utilities share one window-frame geometry and token baseline:
+
+- **Top bar:** `46 px` full-width `surface` strip with a `1 px` bottom `border` (no thick colored top stripe). Morphing `32 × 32 px` window controls sit at `(7, 7)` (`left_inset = 51 px`, Windows caption-exclusion right edge `43 px`). Do not add redundant top-right close/back buttons.
+- **Status bar:** `32 px` full-width `surface` strip with a `1 px` top `border`, left status dot + message, right monospace metadata.
+- **Baseline palette:** Dark Obsidian (`#09090B` canvas / `#111114` surface / `#18181B` elevated / `#27272A` border / `#DC1A45` cinnabar solid) and Light Paper (`#FAFAFA` canvas / `#FFFFFF` surface / `#F4F4F5` elevated / `#E4E4E7` border / `#BE123C` cinnabar solid). Shared `system.xun` governs `theme`, `accent`, `corner_radius`, `density`, `locale`, and `input_mode`.
+- **Surfaces & radii:** Cards and modals use `12 px` radius with `1 px` `border` (no thick colored left/right accent bars). Buttons, tabs, inputs, and tooltips use `8 px`; badges and progress tracks use `4 px`; touch window-control popover uses `16 px`.
+
 ## Acceptance
 
 A 320 px viewport has no page-level horizontal overflow. Long titles, long paths and Chinese descriptions are not truncated in ways that lose key meaning. Tables keep the relationship between headers and data, and scroll regions have a keyboard entry point.
