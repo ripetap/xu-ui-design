@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
 
+## 0.2.2
+
+- Codify the unified `46 px` desktop application chrome contract (`standards/04-layout.md` / `.zh-CN.md`) aligned with `32×32 px` window controls at `(7, 7)` margin, segmented tabs, rounded cards, and `32 px` status bars.
+- Specify touch-screen popover interaction, `120 ms` dwell guard, and modal close slop tolerances for window controls (`components/windowcontrols.md` / `.zh-CN.md`).
+- Codify the unified two-column About dialog pattern (`standards/10-patterns.md` / `.zh-CN.md`) covering identity, version/update actions, sponsorship, and feedback email.
+
 ## 0.2.1
 
 - Upgrade the unified `32×32 px` main window controls (`components/windowcontrols.md` / `.zh-CN.md`) to 4-color shaded fills with subtle vertical sheen, `15×15 px` rest tiles separated by a `2 px` center cross gap, inward `+1 px` expansion to `16×16 px` on hover/focus with hover-only glyph reveal, a true transparent `6×6 px` center circular cutout (`mask-image` / native background restore) never occluded by any tile, and fixed muted-gray rendering for disabled optional actions (Close remains mandatory).

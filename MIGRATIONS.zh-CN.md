@@ -2,6 +2,10 @@
 
 [English](MIGRATIONS.md) · [简体中文](MIGRATIONS.zh-CN.md)
 
+## 0.2.1 → 0.2.2
+
+纯规范文档对齐版本；Token 名称、CSS 类名、图标标识与挂载 API 无破坏性变更。桌面应用可据此对齐统一 `46 px` 顶栏几何（控制块 `(7, 7)` 边距）、带 `120 ms` 驻留防误触的触摸弹出菜单、模态框关闭命中容差及统一双栏“关于”对话框模式。
+
 ## 0.2.0 → 0.2.1
 
 请同步更新 `tokens.css`、`components.css`、`interactions.js`、`site.css` 与 `xu/xuui_tokens/mod.xu`。基础窗口控制 Token 现更新为 `win-modal-size: 22px`、`win-modal-radius: 5px`、`win-btn-size: 15px`、`win-btn-gap: 2px`、`win-btn-step: 17px` 与 `win-center-dot: 6px`。双主题色值 Token 提供明确的静止→悬停变色（`win-close`、`win-max`、`win-min`、`win-pin`、`win-pin-active` 及其 `-hover` / `-glyph` 成对 Token）以及柔和禁用灰（`win-idle`）。承载 `32×32 px` 主窗口控制方块的容器必须保留中心 `6×6 px` 真透明圆孔（Web 端使用 `mask-image: radial-gradient(...)`，原生端通过预存背景快照并在绘制后恢复圆形区域），确保四颗按钮（含向内扩展至 `16×16 px` 的悬停态）均不遮挡中心圆点。

@@ -2,6 +2,10 @@
 
 [English](MIGRATIONS.md) · [简体中文](MIGRATIONS.zh-CN.md)
 
+## 0.2.1 → 0.2.2
+
+Documentation-only alignment release; no breaking changes to token names, CSS classes, icon identifiers, or mount APIs. Adopt the unified `46 px` desktop app chrome header geometry (`(7, 7)` control placement), touch popover with `120 ms` dwell guard, modal close slop, and unified two-column About dialog pattern when aligning desktop apps.
+
 ## 0.2.0 → 0.2.1
 
 Update `tokens.css`, `components.css`, `interactions.js`, `site.css` and `xu/xuui_tokens/mod.xu` together. Base window-control tokens now specify `win-modal-size: 22px`, `win-modal-radius: 5px`, `win-btn-size: 15px`, `win-btn-gap: 2px`, `win-btn-step: 17px`, and `win-center-dot: 6px`. Dual-theme color tokens provide distinct rest→hover shifts (`win-close`, `win-max`, `win-min`, `win-pin`, `win-pin-active` and their `-hover` / `-glyph` pairs) plus muted disabled gray (`win-idle`). Containers hosting the `32×32 px` window control square must preserve the `6×6 px` transparent center circular cutout (via CSS `mask-image: radial-gradient(...)` on Web or pre-draw background save/restore in native renderers) so no tile—including expanded `16×16 px` hover tiles—covers the center dot.

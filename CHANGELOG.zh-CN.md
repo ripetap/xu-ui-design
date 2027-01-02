@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md)
 
+## 0.2.2
+
+- 固化统一 `46 px` 桌面应用顶栏契约（`standards/04-layout.zh-CN.md` / `.md`），对齐 `(7, 7)` 边距的 `32×32 px` 窗口控制方块、分段页签、圆角卡片与 `32 px` 状态栏。
+- 在窗口控制组件契约（`components/windowcontrols.zh-CN.md` / `.md`）中明确触摸屏弹出交互、`120 ms` 悬停防误触驻留与模态框关闭按钮命中容差。
+- 在页面模式标准（`standards/10-patterns.zh-CN.md` / `.md`）中固化统一双栏“关于”对话框模式，涵盖应用标识、更新操作、赞赏与反馈邮箱。
+
 ## 0.2.1
 
 - 升级左上角统一 `32×32 px` 主窗口控制组件（`components/windowcontrols.zh-CN.md` / `.md`）：采用四色微渐变光泽填充、静止 `15×15 px` 瓦片配 `2 px` 十字间距，悬停／聚焦时向中心扩展 `+1 px` 至 `16×16 px` 并仅在该按钮显示符号；中心保留 `6×6 px` 真透明圆孔（Web 使用 `mask-image`、原生恢复背景像素）且四按钮均不可遮挡；禁用的可选按钮固定显示柔和灰色（关闭按钮必选）。
